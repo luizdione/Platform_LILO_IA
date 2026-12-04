@@ -22,6 +22,21 @@ The installer picks the models that fit your machine and shows their size before
 
 > The installer's own interface is in Portuguese. The labels you need are quoted above.
 
+## Cloud orchestrators (OpenRouter — optional, no installation needed)
+
+LILO runs **100% locally and free** using Ollama (select **`LILO`** in the model picker, or set
+`LILO_DEFAULT_MODEL=lilo:latest` in `.env`).
+
+From **v15.0.0** onward, the default chat preset is **LILO Orquestrador (Gemini)** (Gemini 3.8 Flash, 1M context,
+multimodal, with **Amazon Ergo 1.0** also available in the picker), powered via **OpenRouter**. You do **not**
+need to install OpenRouter — just add an API key:
+
+1. Create an API key at https://openrouter.ai/keys (`sk-or-v1-...`).
+2. Add `OPENROUTER_API_KEY=sk-or-v1-...` to `%USERPROFILE%\LILO\app\.env`.
+3. Run `lilo up` so the interface loads your key.
+
+*(Optional: add `ANTHROPIC_API_KEY=...` in the same `.env` file to enable the Claude presets.)*
+
 ## Use
 
 | Command | What it does |
@@ -30,12 +45,15 @@ The installer picks the models that fit your machine and shows their size before
 | `lilo status` | Shows what is running |
 | `lilo down` | Shuts it down |
 
-Full walkthrough, removal and common problems: [INSTALL.md](INSTALL.md).
+Inside the chat, click **`+` → `Anexar Pastas`** to pick Windows folders (Explorer) and GitHub repositories for
+the current conversation.
+
+Full walkthrough, OpenRouter setup, removal and common problems: [INSTALL.md](INSTALL.md).
 
 ## Privacy
 
-Conversations and files stay on your computer. Nothing leaves it unless you ask an external service for
-something, such as a literature search.
+Conversations and files stay on your computer. Nothing leaves it unless you choose a cloud orchestrator
+(OpenRouter / Anthropic) or ask an external service for something, such as a literature search.
 
 ## Licence
 

@@ -35,6 +35,30 @@ powershell -ExecutionPolicy Bypass -File instalar.ps1
 **Without that line:** download the zip from *Releases*, extract it outside any synchronised folder and
 double-click `Instalar-LILO.bat`.
 
+## Cloud orchestrators (OpenRouter — optional)
+
+**You do not need to install OpenRouter.** OpenRouter is a cloud API gateway; LILO connects to it directly when
+an API key is configured.
+
+Starting with **v15.0.0**, the default preset when opening LILO is **LILO Orquestrador (Gemini)** (Gemini 3.8
+Flash via OpenRouter, with **Amazon Ergo 1.0** also available in the model picker). To enable both presets:
+
+1. Create an account and generate an API key at https://openrouter.ai/keys (starts with `sk-or-v1-`).
+2. Open `%USERPROFILE%\LILO\app\.env` in Notepad and add:
+
+   ```ini
+   OPENROUTER_API_KEY=sk-or-v1-your-key-here
+   ```
+
+3. Run `lilo up` in PowerShell so the container restarts with the key loaded.
+
+**Want 100% local, zero-cost operation without any cloud key?**
+- Pick **`LILO`** in the top model selector (runs locally via Ollama), or
+- Add `LILO_DEFAULT_MODEL=lilo:latest` to `%USERPROFILE%\LILO\app\.env` and run `lilo up` so the local model opens
+  by default.
+
+*(Optional: you can also add `ANTHROPIC_API_KEY=...` to `.env` to enable the Claude Sonnet presets.)*
+
 ## Commands
 
 In any new terminal:
@@ -60,7 +84,8 @@ Docker Desktop has its own terms and requires a subscription in larger organisat
 
 ## Updating and removing
 
-**Updating:** run the install line again. Your settings and conversations are kept.
+**Updating:** run the install line again. Your `.env` (including API keys) and conversations are kept. After
+updating from an older version, run `lilo perfil aplicar`, `lilo up` and `lilo presets`.
 
 **Removing:**
 
