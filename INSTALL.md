@@ -20,9 +20,11 @@
 If the console is interrupted, run the installer again: the steps already done go by quickly, and Ollama
 resumes the download.
 
-**About that line:** `irm` downloads the script and `iex` runs it. It fetches the latest release package,
-verifies its hash, extracts it to `%USERPROFILE%\LILO\app` and opens the window. Programs and models are only
-installed from that window, with your click.
+**About that line:** `irm` downloads the script and `iex` runs it. It fetches the latest native Windows release package
+(`LILO-*-win64-nativo.zip`, including the compiled `bin\lilo-engine\lilo-engine.exe` binary), verifies its SHA-256 hash,
+extracts it to `%USERPROFILE%\LILO\app`, and opens the setup window. Programs and models are only installed from that
+window, with your click. Hardware profiling and the MCP host bridge run natively inside `lilo-engine.exe`; Miniforge/Conda
+is used only for running your scientific Python/R analysis scripts.
 
 **Rather read it first?** Download the script, open it and then run it:
 
@@ -75,10 +77,10 @@ In any new terminal:
 
 ## Requirements
 
-- Windows 10 or 11, 64-bit.
-- Miniforge, Docker Desktop with WSL 2, and Ollama: the **Instalar o que falta** button takes care of them.
-- An NVIDIA card with a recent driver is optional, but without one LILO is slow.
-- 20 to 60 GB of free space, depending on the models. The installer shows the total before downloading.
+- Windows 10 or 11, 64-bit (standalone native `lilo-engine.exe` included).
+- Miniforge (for running your Python/R scripts), Docker Desktop with WSL 2, and Ollama: the **Instalar o que falta** button takes care of them.
+- An NVIDIA card with a recent driver is recommended (e.g., 12 GB VRAM runs `qwen3.5:9b` at 32K 100% on GPU); without one LILO runs slower on CPU.
+- 15 to 60 GB of free space, depending on the models. The installer shows the total before downloading.
 
 Docker Desktop has its own terms and requires a subscription in larger organisations. Check them as you accept.
 
