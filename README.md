@@ -1,6 +1,6 @@
-# LILO v15.2 — Local Intelligent LLM Orchestrator for Bioinformatics
+# LILO v15.3 — Local Intelligent LLM Orchestrator for Bioinformatics
 
-![Version](https://img.shields.io/badge/version-15.2-blue)
+![Version](https://img.shields.io/badge/version-15.3-blue)
 ![Windows](https://img.shields.io/badge/Windows-64--bit%20Native%20.exe-0078D6)
 ![Ollama](https://img.shields.io/badge/Local%20LLM-Qwen3.5%20(32K)-76b900)
 ![Licence](https://img.shields.io/badge/licence-PolyForm%20Strict%201.0.0-orange)
@@ -21,8 +21,9 @@ Instead of pasting snippets back and forth from a generic web chatbot, you point
 | **Bioinformatics & Multi-omics** | Inspects single-cell and numerical matrices (`H5`, `H5AD`, `NPY`, `NPZ`), runs **Python**, **R**, **PowerShell**, and **WSL** pipelines across your local conda/mamba environments, launches long-running background jobs with **RAM (≤ 80%) and GPU guards**, and archives every executed script + output for full reproducibility. |
 
 ### What makes it different from a plain chatbot
-- **Standalone Windows Native Engine (`lilo-engine.exe`, new in v15.2):** ships as a compiled native Windows x64 executable (`bin\lilo-engine\lilo-engine.exe`, zero exposed `.py` source files). Hardware profiling, preset setup, and the MCP host bridge run natively out of the box — your Conda/Miniforge and R installations are used strictly to execute your scientific analyses.
-- **Next-Gen Qwen3.5 Local Models + Adaptive Thinking (new in v15.2):** upgraded default local engine to **Qwen3.5-9B** (`lilo:latest`, 32K context, native vision, ~6.2 GB VRAM — runs 100% on a 12 GB GPU) plus **LILO Cientista** (**Qwen3.5-35B-A3B** local MoE at 32K) and an automatic **Adaptive Thinking** filter (fast direct replies on simple questions, deep step-by-step reasoning on complex code/data analyses).
+- **3-Column Productive Workspace UI (new in v15.3):** integrates a clean 3-column workspace directly on top of Open WebUI — **Left Sidebar** (quick project switcher for `.project-memory/` with `active`/`frozen` badges and one-click `State`/`Tasks`/`Skills` shortcuts), **Center Lean Prompt Bar** (4 synced controls: **Engine**, **Thinking** `Auto/Fast/Deep`, **Action Mode** `Auto/Approve/Chat`, **`+ Folder`**, plus a clean-composer toggle), and a **Collapsible Resizable Right Sidecar (`Ctrl+Shift+L`)** featuring live **Hardware/RAM/GPU/VRAM/Ollama** telemetry (zero VRAM reload), **Background Jobs**, **Task Checklist**, an **Integrated Artifact Viewer** (PNG/SVG with lightbox zoom, filterable CSV/TSV tables, Markdown/code, and a **100% offline local 3D Canvas viewer** for `.pdb`/`.cif` structures), **Project Memory** with clickable cross-file links, and a **Skills Catalog**.
+- **Standalone Windows Native Engine (`lilo-engine.exe`):** ships as a compiled native Windows x64 executable (`bin\lilo-engine\lilo-engine.exe`, zero exposed `.py` source files). Hardware profiling, preset setup, and the MCP host bridge run natively out of the box — your Conda/Miniforge and R installations are used strictly to execute your scientific analyses.
+- **Next-Gen Qwen3.5 Local Models + Adaptive Thinking:** default local engine runs **Qwen3.5-9B** (`lilo:latest`, 32K context, native vision, ~6.2 GB VRAM — runs 100% on a 12 GB GPU) plus **LILO Cientista** (**Qwen3.5-35B-A3B** local MoE at 32K) and an automatic **Adaptive Thinking** filter (fast direct replies on simple questions, deep step-by-step reasoning on complex code/data analyses).
 - **Native biological data profiling (`dados_perfil`):** automatically inspects `CSV/TSV/Excel/Parquet`, `FASTA/FASTQ`, `VCF`, `BED/GTF`, `H5/H5AD`, `PDB/mmCIF`, and `.gz` files — catching missing columns, duplicate IDs, and low-cardinality factors *before* running code.
 - **Real Python & R execution on your host:** runs code directly against your local datasets (never uploading raw files when running locally), with automatic execution provenance (saved scripts + full `stdout`/`stderr` + reproducible delivery packages with SHA-256 manifests).
 - **One-click project & Git context:** inside the chat, click **`+` → `Anexar Pastas`** to attach Windows folders (native Explorer picker) and GitHub repositories directly to the conversation.
@@ -40,7 +41,7 @@ Windows 10 or 11 (64-bit). Open **PowerShell**, paste this line and press Enter:
 irm https://github.com/luizdione/Platform_LILO_IA/releases/latest/download/instalar.ps1 | iex
 ```
 
-It downloads the verified native Windows package (`LILO-15.2.0-win64-nativo.zip`), checks its SHA-256 hash, extracts `bin\lilo-engine\lilo-engine.exe`, and opens the setup window. There:
+It downloads the verified native Windows package (`LILO-15.3.0-win64-nativo.zip`), checks its SHA-256 hash, extracts `bin\lilo-engine\lilo-engine.exe`, and opens the setup window. There:
 
 1. If any item shows up as `[XX]`, click **Instalar o que falta** (install what is missing).
 2. Tick the licence and click **Instalar tudo** (install everything).
